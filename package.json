@@ -1,0 +1,25 @@
+{
+  "name": "tienda-productos-limpieza",
+  "version": "1.0.0",
+  "description": "Tienda web moderna para productos de limpieza con backend PostgreSQL en Netlify Functions y confirmación de pedidos vía WhatsApp",
+  "main": "js/app.js",
+  "scripts": {
+    "start": "npx servor . index.html 8080 --reload",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.3"
+  },
+  "keywords": [
+    "limpieza",
+    "tienda-virtual",
+    "whatsapp-ecommerce",
+    "postgresql",
+    "netlify-functions"
+  ],
+  "author": "AquaClean",
+  "license": "MIT"
+}

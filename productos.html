@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Productos de Limpieza | AquaClean</title>
+  <meta name="description" content="Explora nuestro catálogo completo de desinfectantes, detergentes, desengrasantes, limpiadores de pisos y accesorios de limpieza.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO Y NAVBAR -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-soap"></i></div>
+        <span>AquaClean</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="productos.html" class="nav-link active">Catálogo</a></li>
+        <li><a href="carrito.html" class="nav-link">Carrito</a></li>
+        <li><a href="admin.html" class="nav-link" style="color: var(--primary-700);"><i class="fas fa-user-shield"></i> Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-cart-toggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Carrito</span>
+          <span class="cart-badge">0</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER DEL CATÁLOGO -->
+  <section style="background: linear-gradient(135deg, var(--primary-800), var(--primary-900)); color: white; padding: 3.5rem 0;">
+    <div class="container text-center" style="text-align: center;">
+      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Catálogo de Productos</h1>
+      <p style="color: var(--primary-200); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+        Encuentra soluciones efectivas para mantener cada espacio reluciente y libre de gérmenes.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE BÚSQUEDA, FILTROS Y PRODUCTOS -->
+  <section class="section">
+    <div class="container">
+      
+      <!-- BÚSQUEDA Y FILTROS -->
+      <div class="search-filter-bar">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o descripción (ej. Detergente, Desinfectante)...">
+        </div>
+
+        <div class="filter-categories">
+          <button class="filter-pill active" data-category="todos" onclick="filterByCategory('todos', this)">Todos</button>
+          <button class="filter-pill" data-category="detergentes" onclick="filterByCategory('detergentes', this)">Detergentes</button>
+          <button class="filter-pill" data-category="desinfectantes" onclick="filterByCategory('desinfectantes', this)">Desinfectantes</button>
+          <button class="filter-pill" data-category="jabones" onclick="filterByCategory('jabones', this)">Jabones</button>
+          <button class="filter-pill" data-category="cocina" onclick="filterByCategory('cocina', this)">Cocina</button>
+          <button class="filter-pill" data-category="bano" onclick="filterByCategory('bano', this)">Baño</button>
+          <button class="filter-pill" data-category="pisos" onclick="filterByCategory('pisos', this)">Pisos</button>
+          <button class="filter-pill" data-category="accesorios" onclick="filterByCategory('accesorios', this)">Accesorios</button>
+        </div>
+      </div>
+
+      <!-- CONTADOR DE PRODUCTOS -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <span id="productsCount" style="font-weight: 700; color: var(--text-medium); font-size: 0.95rem;">Cargando...</span>
+        <button class="btn btn-secondary btn-sm" onclick="resetFilters()">
+          <i class="fas fa-undo"></i> Limpiar Filtros
+        </button>
+      </div>
+
+      <!-- GRILLA DE PRODUCTOS -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Renderizado dinámico desde backend -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="container text-center" style="text-align: center;">
+      <p>&copy; 2026 AquaClean. Tienda virtual de productos de limpieza.</p>
+    </div>
+  </footer>
+
+  <!-- DRAWER DEL CARRITO -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="toggleCartDrawer(false)"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3><i class="fas fa-shopping-bag" style="color: var(--primary-600);"></i> Mi Carrito</h3>
+      <button class="btn-close-drawer" onclick="toggleCartDrawer(false)">&times;</button>
+    </div>
+    
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-total">
+        <span>Total:</span>
+        <span id="cartDrawerTotal">$ 0</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <a href="carrito.html" class="btn btn-primary btn-full">
+          <i class="fas fa-list-check"></i> Revisar Pedido
+        </a>
+        <button class="btn btn-whatsapp btn-full" onclick="cartManager.getItems().length > 0 ? checkoutViaWhatsApp(cartManager.getItems()) : alert('Carrito vacío')">
+          <i class="fab fa-whatsapp"></i> Finalizar por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/573001234567" target="_blank" class="float-whatsapp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Al cargar la página, comprobar si viene parámetro de categoría por URL (ej. ?cat=cocina)
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('cat');
+      if (catParam) {
+        const targetPill = document.querySelector(`.filter-pill[data-category="${catParam}"]`);
+        filterByCategory(catParam, targetPill);
+      }
+    });
+  </script>
+</body>
+</html>

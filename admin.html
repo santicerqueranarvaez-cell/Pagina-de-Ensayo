@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración | AquaClean</title>
+  <meta name="description" content="Gestión del catálogo de productos de limpieza para administradores de AquaClean.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO DE ADMINISTRADOR -->
+  <header class="header" style="background-color: #0f172a; color: white;">
+    <div class="container navbar">
+      <a href="index.html" class="logo" style="color: white;">
+        <div class="logo-icon"><i class="fas fa-soap"></i></div>
+        <span>AquaClean Admin</span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <span style="font-size: 0.9rem; color: #94a3b8;">
+          <i class="fas fa-user-circle" style="color: var(--primary-400);"></i> Hola, <strong id="adminUsernameDisplay" style="color: white;">Admin</strong>
+        </span>
+
+        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm">
+          <i class="fas fa-external-link-alt"></i> Ver Tienda
+        </a>
+
+        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">
+          <i class="fas fa-sign-out-alt"></i> Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO DEL PANEL DE ADMIN -->
+  <section class="section">
+    <div class="container">
+      
+      <div class="admin-header-actions">
+        <div>
+          <h1 style="font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; color: var(--text-dark);">
+            Gestión del Catálogo de Productos
+          </h1>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Crea, edita, cambia precios o elimina productos del inventario en tiempo real.
+          </p>
+        </div>
+
+        <button class="btn btn-primary" onclick="openProductModalForCreate()">
+          <i class="fas fa-plus-circle"></i> Nuevo Producto
+        </button>
+      </div>
+
+      <!-- BARRA DE BÚSQUEDA Y FILTRO DE TABLA -->
+      <div class="search-filter-bar" style="margin-bottom: 1.5rem;">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="adminSearchInput" class="search-input" placeholder="Buscar por ID, nombre o categoría en el inventario..." oninput="handleAdminSearch(event)">
+        </div>
+
+        <button class="btn btn-secondary btn-sm" onclick="loadAdminProducts()">
+          <i class="fas fa-sync-alt"></i> Actualizar Lista
+        </button>
+      </div>
+
+      <!-- TABLA DE PRODUCTOS DE ADMINISTRACIÓN -->
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Imagen</th>
+              <th>Producto / Descripción</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <!-- Carga dinámica por JS -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL DE CREACIÓN / EDICIÓN DE PRODUCTO -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--text-dark);">
+          Nuevo Producto
+        </h3>
+        <button class="btn-close-drawer" onclick="toggleProductModal(false)">&times;</button>
+      </div>
+
+      <form id="productForm">
+        <input type="hidden" id="productIdInput">
+
+        <div class="form-group">
+          <label class="form-label" for="nombreInput">Nombre del Producto *</label>
+          <input type="text" id="nombreInput" class="form-control" placeholder="Ej. Desinfectante Lavanda 1L" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="descripcionInput">Descripción Detallada *</label>
+          <textarea id="descripcionInput" class="form-control" rows="3" placeholder="Fórmula activa que elimina 99.9% de bacterias..." required></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="precioInput">Precio ($ COP) *</label>
+            <input type="number" step="100" min="0" id="precioInput" class="form-control" placeholder="15000" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="stockInput">Stock Disponible *</label>
+            <input type="number" min="0" id="stockInput" class="form-control" placeholder="50" required>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="categoriaInput">Categoría *</label>
+            <select id="categoriaInput" class="form-control" required>
+              <option value="detergentes">Detergentes</option>
+              <option value="desinfectantes">Desinfectantes</option>
+              <option value="jabones">Jabones</option>
+              <option value="cocina">Productos para cocina</option>
+              <option value="bano">Productos para baño</option>
+              <option value="pisos">Productos para pisos</option>
+              <option value="accesorios">Accesorios de limpieza</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="imagenUrlInput">URL de la Imagen *</label>
+            <input type="url" id="imagenUrlInput" class="form-control" placeholder="https://images.unsplash.com/..." required>
+          </div>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.75rem; background-color: var(--primary-50); padding: 0.85rem 1rem; border-radius: var(--radius-md);">
+          <input type="checkbox" id="estadoInput" style="width: 20px; height: 20px; cursor: pointer;" checked>
+          <label for="estadoInput" style="font-weight: 700; cursor: pointer; color: var(--text-dark); font-size: 0.95rem;">
+            Producto Activo (Visible en el catálogo para los clientes)
+          </label>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <button type="button" class="btn btn-secondary" onclick="toggleProductModal(false)">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">
+            <i class="fas fa-save"></i> Guardar Producto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container text-center" style="text-align: center;">
+      <p>&copy; 2026 AquaClean. Módulo de Administración de Inventario.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

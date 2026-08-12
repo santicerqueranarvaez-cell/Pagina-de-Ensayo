@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisar Pedido y Carrito | AquaClean</title>
+  <meta name="description" content="Revisa los productos seleccionados en tu carrito y confirma tu pedido directamente por WhatsApp sin pasarelas de pago ni tarjetas.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO Y NAVBAR -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><i class="fas fa-soap"></i></div>
+        <span>AquaClean</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="productos.html" class="nav-link">Catálogo</a></li>
+        <li><a href="carrito.html" class="nav-link active">Carrito</a></li>
+        <li><a href="admin.html" class="nav-link" style="color: var(--primary-700);"><i class="fas fa-user-shield"></i> Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-cart-toggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section style="background: linear-gradient(135deg, var(--primary-700), var(--primary-900)); color: white; padding: 2.5rem 0;">
+    <div class="container text-center" style="text-align: center;">
+      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.25rem; font-weight: 800;">Resumen de tu Pedido</h1>
+      <p style="color: var(--primary-200);">Revisa tus productos y confirma la compra por WhatsApp</p>
+    </div>
+  </section>
+
+  <!-- VISTA PRINCIPAL DEL CARRITO -->
+  <section class="section">
+    <div class="container">
+      <div class="cart-page-grid">
+        
+        <!-- COLUMNA IZQUIERDA: LISTA DE PRODUCTOS -->
+        <div class="cart-card">
+          <div class="cart-card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="cart-card-title"><i class="fas fa-shopping-basket" style="color: var(--primary-600);"></i> Productos en el Carrito</h2>
+            <button class="btn btn-secondary btn-sm" onclick="if(confirm('¿Vaciar todo el carrito?')) cartManager.clearCart();">
+              <i class="fas fa-trash-alt"></i> Vaciar Carrito
+            </button>
+          </div>
+
+          <div id="cartPageItemsList">
+            <!-- Carga dinámica -->
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: RESUMEN Y BOTÓN DE WHATSAPP -->
+        <div>
+          <div class="cart-card" style="position: sticky; top: 100px;">
+            <div class="cart-card-header">
+              <h3 class="cart-card-title"><i class="fas fa-receipt" style="color: var(--primary-600);"></i> Resumen de Compra</h3>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+              <div class="cart-summary-row">
+                <span>Subtotal:</span>
+                <span id="cartPageSubtotal" style="font-weight: 700;">$ 0</span>
+              </div>
+              <div class="cart-summary-row">
+                <span>Envío / Domicilio:</span>
+                <span style="font-size: 0.85rem; color: var(--success); font-weight: 700;">A acordar por WhatsApp</span>
+              </div>
+              
+              <div class="cart-summary-total">
+                <span>Total a pagar:</span>
+                <span id="cartPageTotal" style="color: var(--primary-700);">$ 0</span>
+              </div>
+            </div>
+
+            <!-- FORMULARIO DE DATOS OPCIONALES DEL CLIENTE -->
+            <div style="background-color: var(--primary-50); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--primary-200);">
+              <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-900);">
+                <i class="fas fa-user"></i> Datos para el envío (Opcional)
+              </h4>
+              
+              <div class="form-group">
+                <label class="form-label" for="clienteNombre">Nombre y Apellido</label>
+                <input type="text" id="clienteNombre" class="form-control" placeholder="Ej. Maria Rodríguez">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="clienteDireccion">Dirección de entrega</label>
+                <input type="text" id="clienteDireccion" class="form-control" placeholder="Ej. Calle 45 # 12-34 Apto 201">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="clienteTelefono">Teléfono de contacto</label>
+                <input type="tel" id="clienteTelefono" class="form-control" placeholder="Ej. 310 987 6543">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="clienteNotas">Notas adicionales</label>
+                <textarea id="clienteNotas" class="form-control" rows="2" placeholder="Ej. Entregar en la tarde, timbre 201..."></textarea>
+              </div>
+            </div>
+
+            <!-- BOTÓN ACCIÓN PRINCIPAL DE COMPRA -->
+            <button class="btn btn-whatsapp btn-full" style="padding: 1rem; font-size: 1.1rem;" onclick="submitOrderViaWhatsApp()">
+              <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i> Finalizar compra por WhatsApp
+            </button>
+
+            <!-- AVISO DE SIN PAGOS EN LÍNEA -->
+            <div style="margin-top: 1.25rem; padding: 0.85rem; background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-medium); text-align: center;">
+              <i class="fas fa-lock" style="color: var(--primary-600); margin-right: 0.25rem;"></i>
+              <strong>Sin pagos en línea.</strong> No solicitamos tarjeta de crédito ni claves. Tu pedido se enviará formateado a nuestro administrador por WhatsApp.
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="container text-center" style="text-align: center;">
+      <p>&copy; 2026 AquaClean. Confirmación directa vía WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
