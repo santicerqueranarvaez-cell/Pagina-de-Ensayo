@@ -20,10 +20,10 @@
   --primary-900: #0c4a6e;
 
   /* Colores Neutros y Estructura */
-  --bg-main: #f8fafc;
+  --bg-main: #f0f2f5;
   --bg-card: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.85);
-  --border-color: #e2e8f0;
+  --bg-glass: rgba(240, 242, 245, 0.90);
+  --border-color: #cbd5e1;
   --border-focus: #38bdf8;
 
   /* Texto */
@@ -306,7 +306,7 @@ button, input, select, textarea {
 /* 7. SECCIÓN HERO (PÁGINA PRINCIPAL) */
 .hero {
   position: relative;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ffffff 100%);
+  background: linear-gradient(135deg, #e2e8f0 0%, #e0f2fe 50%, #f0f2f5 100%);
   padding: 4.5rem 0 5rem;
   overflow: hidden;
 }
@@ -427,7 +427,7 @@ button, input, select, textarea {
 }
 
 .section-bg-light {
-  background-color: #ffffff;
+  background-color: #e8ecef;
 }
 
 .section-header {
