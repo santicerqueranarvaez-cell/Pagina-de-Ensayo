@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de Productos de Limpieza | AquaClean</title>
-  <meta name="description" content="Explora nuestro catálogo completo de desinfectantes, detergentes, desengrasantes, limpiadores de pisos y accesorios de limpieza.">
+  <title>Servicios y Catálogo | Limpieza con Amor</title>
+  <meta name="description" content="Explora nuestro catálogo completo de servicios y productos de limpieza para el hogar, desinfectantes, desengrasantes y cuidado integral.">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -15,14 +15,17 @@
   <header class="header">
     <div class="container navbar">
       <a href="index.html" class="logo">
-        <div class="logo-icon"><i class="fas fa-soap"></i></div>
-        <span>AquaClean</span>
+        <div class="logo-icon" style="color: var(--primary-600); font-size: 1.5rem;">
+          <i class="fas fa-heart-pulse"></i>
+        </div>
+        <span style="font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-800); font-size: 1.3rem;">Limpieza con Amor</span>
       </a>
 
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">Inicio</a></li>
-        <li><a href="productos.html" class="nav-link active">Catálogo</a></li>
+        <li><a href="productos.html" class="nav-link active">Servicios y Catálogo</a></li>
         <li><a href="carrito.html" class="nav-link">Carrito</a></li>
+        <li><a href="contactanos.html" class="nav-link">Contáctanos</a></li>
         <li><a href="admin.html" class="nav-link" style="color: var(--primary-700);"><i class="fas fa-user-shield"></i> Admin</a></li>
       </ul>
 
@@ -41,24 +44,24 @@
   </header>
 
   <!-- BANNER DEL CATÁLOGO -->
-  <section style="background: linear-gradient(135deg, var(--primary-800), var(--primary-900)); color: white; padding: 3.5rem 0;">
+  <section style="background: linear-gradient(135deg, var(--primary-700), var(--primary-900)); color: white; padding: 3.5rem 0;">
     <div class="container text-center" style="text-align: center;">
-      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Catálogo de Productos</h1>
-      <p style="color: var(--primary-200); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
-        Encuentra soluciones efectivas para mantener cada espacio reluciente y libre de gérmenes.
+      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Servicios y Productos</h1>
+      <p style="color: var(--primary-100); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+        Soluciones profesionales y dedicadas para mantener tu hogar impecable, fresco y lleno de bienestar.
       </p>
     </div>
   </section>
 
   <!-- SECCIÓN DE BÚSQUEDA, FILTROS Y PRODUCTOS -->
-  <section class="section">
+  <section class="section" style="background: var(--bg-main);">
     <div class="container">
       
       <!-- BÚSQUEDA Y FILTROS -->
       <div class="search-filter-bar">
         <div class="search-box">
           <i class="fas fa-search search-icon"></i>
-          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o descripción (ej. Detergente, Desinfectante)...">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o servicio (ej. Limpieza, Desinfectante)...">
         </div>
 
         <div class="filter-categories">
@@ -81,9 +84,9 @@
         </button>
       </div>
 
-      <!-- GRILLA DE PRODUCTOS -->
+      <!-- GRILLA DE PRODUCTOS Y SERVICIOS -->
       <div class="products-grid" id="productsGrid">
-        <!-- Renderizado dinámico desde backend -->
+        <!-- Renderizado dinámico -->
       </div>
     </div>
   </section>
@@ -91,7 +94,7 @@
   <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="container text-center" style="text-align: center;">
-      <p>&copy; 2026 AquaClean. Tienda virtual de productos de limpieza.</p>
+      <p>&copy; 2026 Limpieza con Amor. Propietaria: Maria Isabel Ortiz Barrera. Contacto: Lipiaconamor@gmail.com</p>
     </div>
   </footer>
 
@@ -113,23 +116,15 @@
 
       <div style="display: flex; flex-direction: column; gap: 0.75rem;">
         <a href="carrito.html" class="btn btn-primary btn-full">
-          <i class="fas fa-list-check"></i> Revisar Pedido
+          <i class="fas fa-list-check"></i> Revisar Reserva y Enviar Pedido
         </a>
-        <button class="btn btn-whatsapp btn-full" onclick="cartManager.getItems().length > 0 ? checkoutViaWhatsApp(cartManager.getItems()) : alert('Carrito vacío')">
-          <i class="fab fa-whatsapp"></i> Finalizar por WhatsApp
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
-  <a href="https://wa.me/573001234567" target="_blank" class="float-whatsapp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
   <!-- SCRIPTS -->
   <script src="js/config.js"></script>
-  <script src="js/whatsapp.js"></script>
+  <script src="js/email.js"></script>
   <script src="js/carrito.js"></script>
   <script src="js/productos.js"></script>
   <script src="js/app.js"></script>

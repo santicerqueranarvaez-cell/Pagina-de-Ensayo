@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contáctanos | Limpieza con Amor</title>
+  <meta name="description" content="Ponte en contacto con Limpieza con Amor. Información de Maria Isabel Ortiz Barrera, dirección en Vereda Bajo Solarte, teléfonos y correo electrónico.">
+  
+  <!-- FontAwesome Icons & CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 1. ENCABEZADO Y NAVBAR -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon" style="color: var(--primary-600); font-size: 1.5rem;">
+          <i class="fas fa-heart-pulse"></i>
+        </div>
+        <span style="font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-800); font-size: 1.3rem;">Limpieza con Amor</span>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Inicio</a></li>
+        <li><a href="productos.html" class="nav-link">Servicios y Catálogo</a></li>
+        <li><a href="carrito.html" class="nav-link">Carrito</a></li>
+        <li><a href="contactanos.html" class="nav-link active">Contáctanos</a></li>
+        <li><a href="admin.html" class="nav-link" style="color: var(--primary-700);"><i class="fas fa-user-shield"></i> Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-cart-toggle" id="btnOpenCart" aria-label="Ver carrito de compras">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Carrito</span>
+          <span class="cart-badge">0</span>
+        </button>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section style="background: linear-gradient(135deg, var(--primary-700), var(--primary-900)); color: white; padding: 3rem 0; text-align: center;">
+    <div class="container">
+      <span style="background: rgba(255,255,255,0.15); padding: 0.4rem 1rem; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+        <i class="fas fa-hand-holding-heart"></i> Estamos para atenderte
+      </span>
+      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 800; margin-top: 0.75rem;">Contáctanos</h1>
+      <p style="color: var(--primary-100); max-width: 600px; margin: 0.5rem auto 0; font-size: 1.05rem;">
+        Conoce la información oficial de nuestro emprendimiento y ubícanos fácilmente.
+      </p>
+    </div>
+  </section>
+
+  <!-- TARJETAS DE INFORMACIÓN DE CONTACTO -->
+  <section class="section" style="background: var(--bg-main);">
+    <div class="container">
+      <div class="section-header" style="text-align: center; margin-bottom: 2.5rem;">
+        <span class="section-subtitle"><i class="fas fa-sparkles"></i> Atención Personalizada</span>
+        <h2 class="section-title">Información del Emprendimiento</h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Tarjeta 1: Propietaria -->
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="contact-info-text">
+            <h4>Propietaria</h4>
+            <p><strong>Maria Isabel Ortiz Barrera</strong></p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Fundadora y encargada del servicio</p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Emprendimiento -->
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="contact-info-text">
+            <h4>Emprendimiento</h4>
+            <p><strong>Limpieza con Amor</strong></p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Cuidamos tu hogar con dedicación</p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Dirección -->
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-info-text">
+            <h4>Dirección Base</h4>
+            <p><strong>Vereda Bajo Solarte</strong></p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Atención y servicio de cobertura local</p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4: Teléfonos -->
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="contact-info-text">
+            <h4>Teléfonos de Contacto</h4>
+            <p><a href="tel:3132395564">313 239 5564</a></p>
+            <p><a href="tel:3143828076">314 382 8076</a></p>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5: Correo Electrónico -->
+        <div class="contact-card" style="grid-column: span 1 / -1;">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-info-text">
+            <h4>Correo Electrónico Oficial</h4>
+            <p><a href="mailto:Lipiaconamor@gmail.com" style="font-weight: 700; color: var(--primary-700); font-size: 1.05rem;">Lipiaconamor@gmail.com</a></p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Recepción de reservas, solicitudes de presupuesto y atención al cliente</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN DE GOOGLE MAPS -->
+      <div style="margin-top: 3.5rem;">
+        <div class="section-header" style="text-align: center; margin-bottom: 1.5rem;">
+          <span class="section-subtitle"><i class="fas fa-location-dot"></i> Nuestra Cobertura</span>
+          <h2 class="section-title">Ubicación en Google Maps</h2>
+          <p style="color: var(--text-medium); max-width: 650px; margin: 0.5rem auto 0;">
+            Visualiza nuestra zona base en <strong>Vereda Bajo Solarte</strong> donde coordinamos los servicios de limpieza del hogar.
+          </p>
+        </div>
+
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15949.123456789!2d-76.29123!3d1.86543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmVyZWRhIEJham8gU29sYXJ0ZQ!5e0!3m2!1ses!2sco!4v1680000000000!5m2!1ses!2sco" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Google Maps - Limpieza con Amor (Vereda Bajo Solarte)">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="color: white; margin-bottom: 1rem;">
+            <div class="logo-icon"><i class="fas fa-heart-pulse"></i></div>
+            <span>Limpieza con Amor</span>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.6;">
+            Cuidamos tu hogar como si fuera nuestro. Servicios profesionales de limpieza y bienestar con atención capacitada.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Servicios y Catálogo</a></li>
+            <li><a href="carrito.html">Mi Carrito</a></li>
+            <li><a href="contactanos.html">Contáctanos</a></li>
+            <li><a href="admin.html">Acceso Administrador</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contacto Oficial</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-user"></i> Maria Isabel Ortiz Barrera</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-phone-alt"></i> 3132395564 / 3143828076</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-envelope"></i> Lipiaconamor@gmail.com</p>
+          <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> Vereda Bajo Solarte</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Limpieza con Amor. Propietaria: Maria Isabel Ortiz Barrera. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER DEL CARRITO DE COMPRAS -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="toggleCartDrawer(false)"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3><i class="fas fa-shopping-bag" style="color: var(--primary-600);"></i> Mi Carrito</h3>
+      <button class="btn-close-drawer" onclick="toggleCartDrawer(false)" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <!-- Se carga dinámicamente -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-total">
+        <span>Total:</span>
+        <span id="cartDrawerTotal">$ 0</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <a href="carrito.html" class="btn btn-primary btn-full">
+          <i class="fas fa-list-check"></i> Revisar Reserva y Enviar Pedido
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS MODULES -->
+  <script src="js/config.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

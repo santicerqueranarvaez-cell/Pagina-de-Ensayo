@@ -2,6 +2,9 @@
    INICIALIZACIÓN DE INTERFAZ GENERAL Y NAVEGACIÓN
    ============================================================ */
 
+let currentSlideIndex = 0;
+let slideIntervalTimer = null;
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Inicializar escuchadores del carrito
   cartManager.updateCartBadges();
@@ -27,12 +30,17 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => toggleCartDrawer(true));
   });
 
-  // 4. Si está en la página principal, cargar catálogo inicial o destacados
+  // 4. Inicializar Carrusel de 10 segundos si existe en la página
+  if (document.getElementById('heroSliderTrack')) {
+    initHeroSlider();
+  }
+
+  // 5. Si está en la página principal, cargar catálogo inicial o destacados
   if (document.getElementById('featuredProductsGrid')) {
     loadFeaturedProducts();
   }
 
-  // 5. Si está en la página de catálogo, cargar productos y activar escuchadores de búsqueda
+  // 6. Si está en la página de catálogo, cargar productos y activar escuchadores de búsqueda
   if (document.getElementById('productsGrid')) {
     loadProductos('todos', '');
 
@@ -42,12 +50,125 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 6. Si está en la página dedicada del carrito (carrito.html)
+  // 7. Si está en la página dedicada del carrito (carrito.html)
   if (document.getElementById('cartPageItemsList')) {
     renderCartPageDetails();
     cartManager.subscribe(renderCartPageDetails);
   }
 });
+
+/* ============================================================
+   LÓGICA DEL CARRUSEL / SLIDER DE INICIO (CAMBIO CADA 10s)
+   ============================================================ */
+function initHeroSlider() {
+  const track = document.getElementById('heroSliderTrack');
+  const slides = document.querySelectorAll('.hero-slider-track .slide');
+  const btnPrev = document.getElementById('sliderBtnPrev');
+  const btnNext = document.getElementById('sliderBtnNext');
+  const dotsContainer = document.getElementById('sliderDotsContainer');
+
+  if (!track || slides.length === 0) return;
+
+  // Crear dots dinámicamente si el contenedor existe
+  if (dotsContainer) {
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `slider-dot ${idx === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Ir a la diapositiva ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        resetSlideTimer();
+      });
+      dotsContainer.appendChild(dot);
+    });
+  }
+
+  // Escuchadores de botones de flechas ← y →
+  if (btnPrev) {
+    btnPrev.addEventListener('click', () => {
+      prevSlide();
+      resetSlideTimer();
+    });
+  }
+
+  if (btnNext) {
+    btnNext.addEventListener('click', () => {
+      nextSlide();
+      resetSlideTimer();
+    });
+  }
+
+  // Iniciar temporizador automático de 10 segundos (10000ms)
+  startSlideTimer();
+}
+
+function updateSliderPosition() {
+  const track = document.getElementById('heroSliderTrack');
+  const slides = document.querySelectorAll('.hero-slider-track .slide');
+  const dots = document.querySelectorAll('.slider-dot');
+
+  if (!track || slides.length === 0) return;
+
+  // Desplazamiento horizontal hacia la izquierda
+  track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+  slides.forEach((slide, idx) => {
+    if (idx === currentSlideIndex) {
+      slide.classList.add('active');
+    } else {
+      slide.classList.remove('active');
+    }
+  });
+
+  dots.forEach((dot, idx) => {
+    if (idx === currentSlideIndex) {
+      dot.classList.add('active');
+    } else {
+      dot.classList.remove('active');
+    }
+  });
+}
+
+function nextSlide() {
+  const slides = document.querySelectorAll('.hero-slider-track .slide');
+  if (slides.length === 0) return;
+  currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+  updateSliderPosition();
+}
+
+function prevSlide() {
+  const slides = document.querySelectorAll('.hero-slider-track .slide');
+  if (slides.length === 0) return;
+  currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+  updateSliderPosition();
+}
+
+function goToSlide(index) {
+  currentSlideIndex = index;
+  updateSliderPosition();
+}
+
+function startSlideTimer() {
+  stopSlideTimer();
+  // Cambio automático cada 10 segundos
+  slideIntervalTimer = setInterval(() => {
+    nextSlide();
+  }, 10000);
+}
+
+function stopSlideTimer() {
+  if (slideIntervalTimer) {
+    clearInterval(slideIntervalTimer);
+    slideIntervalTimer = null;
+  }
+}
+
+function resetSlideTimer() {
+  stopSlideTimer();
+  startSlideTimer();
+}
+
 
 /**
  * Muestra u oculta el drawer lateral del carrito
@@ -92,7 +213,7 @@ async function loadFeaturedProducts() {
           <div class="product-card">
             <span class="product-badge-category">${formatCategoryName(p.categoria_slug)}</span>
             <div class="product-image-container">
-              <img src="${p.imagen_url}" alt="${p.nombre}" class="product-image" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=AquaClean'">
+              <img src="${p.imagen_url}" alt="${p.nombre}" class="product-image" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Limpieza+con+Amor'">
             </div>
             <div class="product-info">
               <h3 class="product-title">${p.nombre}</h3>
@@ -173,21 +294,36 @@ function renderCartPageDetails() {
 }
 
 /**
- * Procesa la compra desde carrito.html capturando los datos del cliente
+ * Procesa la compra desde carrito.html capturando los datos del cliente y la ubicación del servicio para enviarlo por correo
  */
-function submitOrderViaWhatsApp() {
+function submitOrderViaEmail() {
   const items = cartManager.getItems();
   if (items.length === 0) {
-    alert('Tu carrito está vacío. Agrega productos antes de confirmar.');
+    alert('Tu carrito está vacío. Agrega productos o servicios antes de confirmar.');
     return;
   }
 
   const nombre = document.getElementById('clienteNombre') ? document.getElementById('clienteNombre').value.trim() : '';
-  const direccion = document.getElementById('clienteDireccion') ? document.getElementById('clienteDireccion').value.trim() : '';
   const telefono = document.getElementById('clienteTelefono') ? document.getElementById('clienteTelefono').value.trim() : '';
+  const email = document.getElementById('clienteEmail') ? document.getElementById('clienteEmail').value.trim() : '';
+  const direccion = document.getElementById('clienteDireccion') ? document.getElementById('clienteDireccion').value.trim() : '';
+  const referencia = document.getElementById('clienteReferencia') ? document.getElementById('clienteReferencia').value.trim() : '';
   const notas = document.getElementById('clienteNotas') ? document.getElementById('clienteNotas').value.trim() : '';
 
-  const customerInfo = { nombre, direccion, telefono, notas };
+  if (!nombre) {
+    alert('Por favor ingresa tu Nombre y Apellido.');
+    document.getElementById('clienteNombre')?.focus();
+    return;
+  }
 
-  checkoutViaWhatsApp(items, customerInfo);
+  if (!telefono) {
+    alert('Por favor ingresa un Teléfono de contacto.');
+    document.getElementById('clienteTelefono')?.focus();
+    return;
+  }
+
+  const customerInfo = { nombre, telefono, email, direccion, referencia, notas };
+
+  checkoutViaEmail(items, customerInfo);
 }
+

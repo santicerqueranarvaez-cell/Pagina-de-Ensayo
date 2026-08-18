@@ -1,14 +1,15 @@
 /* ============================================================
-   CONFIGURACIÓN GENERAL DE AQUACLEAN
+   CONFIGURACIÓN GENERAL DE LIMPIEZA CON AMOR
    ============================================================ */
 
 const CONFIG = {
-  // Número de WhatsApp del administrador (Con código de país, ej. 57 para Colombia)
-  // EDITAR AQUÍ EL NÚMERO DEL ADMINISTRADOR
-  ADMIN_WHATSAPP_NUMBER: '573001234567',
+  // Datos del emprendimiento
+  STORE_NAME: 'Limpieza con Amor',
+  PROPRIETOR: 'Maria Isabel Ortiz Barrera',
+  ADDRESS: 'Vereda Bajo Solarte',
+  PHONES: ['3132395564', '3143828076'],
+  CONTACT_EMAIL: 'Lipiaconamor@gmail.com',
 
-  // Datos de la tienda
-  STORE_NAME: 'AquaClean Productos de Limpieza',
   CURRENCY_SYMBOL: '$',
   CURRENCY_CODE: 'COP',
 
@@ -16,9 +17,9 @@ const CONFIG = {
   API_BASE_URL: '/.netlify/functions',
 
   // Clave de almacenamiento local para el carrito
-  CART_STORAGE_KEY: 'aquaclean_cart_items_v1',
-  AUTH_TOKEN_KEY: 'aquaclean_admin_token_v1',
-  AUTH_USER_KEY: 'aquaclean_admin_user_v1'
+  CART_STORAGE_KEY: 'limpieza_con_amor_cart_v1',
+  AUTH_TOKEN_KEY: 'limpieza_con_amor_admin_token_v1',
+  AUTH_USER_KEY: 'limpieza_con_amor_admin_user_v1'
 };
 
 /**
@@ -34,3 +35,4 @@ function formatCurrency(amount) {
     maximumFractionDigits: 0
   }).format(numericAmount);
 }
+

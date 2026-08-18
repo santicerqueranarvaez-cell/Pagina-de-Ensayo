@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revisar Pedido y Carrito | AquaClean</title>
-  <meta name="description" content="Revisa los productos seleccionados en tu carrito y confirma tu pedido directamente por WhatsApp sin pasarelas de pago ni tarjetas.">
+  <title>Revisar Reserva y Carrito | Limpieza con Amor</title>
+  <meta name="description" content="Revisa los servicios y productos seleccionados en tu carrito y confirma tu pedido enviando los datos al correo oficial Lipiaconamor@gmail.com.">
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -15,14 +15,17 @@
   <header class="header">
     <div class="container navbar">
       <a href="index.html" class="logo">
-        <div class="logo-icon"><i class="fas fa-soap"></i></div>
-        <span>AquaClean</span>
+        <div class="logo-icon" style="color: var(--primary-600); font-size: 1.5rem;">
+          <i class="fas fa-heart-pulse"></i>
+        </div>
+        <span style="font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-800); font-size: 1.3rem;">Limpieza con Amor</span>
       </a>
 
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link">Inicio</a></li>
-        <li><a href="productos.html" class="nav-link">Catálogo</a></li>
+        <li><a href="productos.html" class="nav-link">Servicios y Catálogo</a></li>
         <li><a href="carrito.html" class="nav-link active">Carrito</a></li>
+        <li><a href="contactanos.html" class="nav-link">Contáctanos</a></li>
         <li><a href="admin.html" class="nav-link" style="color: var(--primary-700);"><i class="fas fa-user-shield"></i> Admin</a></li>
       </ul>
 
@@ -39,38 +42,38 @@
     </div>
   </header>
 
-  <!-- BANNER -->
+  <!-- BANNER PRINCIPAL -->
   <section style="background: linear-gradient(135deg, var(--primary-700), var(--primary-900)); color: white; padding: 2.5rem 0;">
     <div class="container text-center" style="text-align: center;">
-      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.25rem; font-weight: 800;">Resumen de tu Pedido</h1>
-      <p style="color: var(--primary-200);">Revisa tus productos y confirma la compra por WhatsApp</p>
+      <h1 style="font-family: 'Outfit', sans-serif; font-size: 2.25rem; font-weight: 800;">Resumen de tu Reserva</h1>
+      <p style="color: var(--primary-100);">Revisa tus servicios o productos y confirma la reserva a través de correo electrónico</p>
     </div>
   </section>
 
   <!-- VISTA PRINCIPAL DEL CARRITO -->
-  <section class="section">
+  <section class="section" style="background: var(--bg-main);">
     <div class="container">
       <div class="cart-page-grid">
         
-        <!-- COLUMNA IZQUIERDA: LISTA DE PRODUCTOS -->
+        <!-- COLUMNA IZQUIERDA: LISTA DE PRODUCTOS Y SERVICIOS -->
         <div class="cart-card">
           <div class="cart-card-header" style="display: flex; justify-content: space-between; align-items: center;">
-            <h2 class="cart-card-title"><i class="fas fa-shopping-basket" style="color: var(--primary-600);"></i> Productos en el Carrito</h2>
+            <h2 class="cart-card-title"><i class="fas fa-shopping-basket" style="color: var(--primary-600);"></i> Elementos en el Carrito</h2>
             <button class="btn btn-secondary btn-sm" onclick="if(confirm('¿Vaciar todo el carrito?')) cartManager.clearCart();">
               <i class="fas fa-trash-alt"></i> Vaciar Carrito
             </button>
           </div>
 
           <div id="cartPageItemsList">
-            <!-- Carga dinámica -->
+            <!-- Carga dinámica con JS -->
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: RESUMEN Y BOTÓN DE WHATSAPP -->
+        <!-- COLUMNA DERECHA: RESUMEN Y FORMULARIO DE RESERVA / UBICACIÓN -->
         <div>
           <div class="cart-card" style="position: sticky; top: 100px;">
             <div class="cart-card-header">
-              <h3 class="cart-card-title"><i class="fas fa-receipt" style="color: var(--primary-600);"></i> Resumen de Compra</h3>
+              <h3 class="cart-card-title"><i class="fas fa-receipt" style="color: var(--primary-600);"></i> Resumen del Pedido</h3>
             </div>
 
             <div style="margin-bottom: 1.5rem;">
@@ -79,52 +82,84 @@
                 <span id="cartPageSubtotal" style="font-weight: 700;">$ 0</span>
               </div>
               <div class="cart-summary-row">
-                <span>Envío / Domicilio:</span>
-                <span style="font-size: 0.85rem; color: var(--success); font-weight: 700;">A acordar por WhatsApp</span>
+                <span>Coordinación de Servicio:</span>
+                <span style="font-size: 0.85rem; color: var(--primary-700); font-weight: 700;">Confirmación por correo</span>
               </div>
               
               <div class="cart-summary-total">
-                <span>Total a pagar:</span>
-                <span id="cartPageTotal" style="color: var(--primary-700);">$ 0</span>
+                <span>Total estimado:</span>
+                <span id="cartPageTotal" style="color: var(--primary-700); font-size: 1.3rem;">$ 0</span>
               </div>
             </div>
 
-            <!-- FORMULARIO DE DATOS OPCIONALES DEL CLIENTE -->
+            <!-- FORMULARIO DE DATOS DEL CLIENTE Y UBICACIÓN DEL SERVICIO -->
             <div style="background-color: var(--primary-50); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; border: 1px solid var(--primary-200);">
-              <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-900);">
-                <i class="fas fa-user"></i> Datos para el envío (Opcional)
+              <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-900); display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-user-gear" style="color: var(--primary-600);"></i> Datos del Cliente y Ubicación
               </h4>
               
               <div class="form-group">
-                <label class="form-label" for="clienteNombre">Nombre y Apellido</label>
-                <input type="text" id="clienteNombre" class="form-control" placeholder="Ej. Maria Rodríguez">
+                <label class="form-label" for="clienteNombre">Nombre y Apellido *</label>
+                <input type="text" id="clienteNombre" class="form-control" placeholder="Ej. Maria Rodríguez" required>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="clienteDireccion">Dirección de entrega</label>
-                <input type="text" id="clienteDireccion" class="form-control" placeholder="Ej. Calle 45 # 12-34 Apto 201">
+                <label class="form-label" for="clienteTelefono">Teléfono de Contacto *</label>
+                <input type="tel" id="clienteTelefono" class="form-control" placeholder="Ej. 313 239 5564" required>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="clienteTelefono">Teléfono de contacto</label>
-                <input type="tel" id="clienteTelefono" class="form-control" placeholder="Ej. 310 987 6543">
+                <label class="form-label" for="clienteEmail">Correo Electrónico del Cliente</label>
+                <input type="email" id="clienteEmail" class="form-control" placeholder="Ej. cliente@gmail.com">
               </div>
 
-              <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" for="clienteNotas">Notas adicionales</label>
-                <textarea id="clienteNotas" class="form-control" rows="2" placeholder="Ej. Entregar en la tarde, timbre 201..."></textarea>
+              <!-- SECCIÓN DE UBICACIÓN DEL PEDIDO -->
+              <div style="border-top: 1px dashed var(--primary-300); padding-top: 1rem; margin-top: 1rem;">
+                <h5 style="font-size: 0.9rem; font-weight: 700; color: var(--primary-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+                  <i class="fas fa-map-location-dot" style="color: var(--primary-600);"></i> Ubicación del Servicio
+                </h5>
+
+                <div class="form-group">
+                  <label class="form-label" for="clienteDireccion">Dirección Completa</label>
+                  <input type="text" id="clienteDireccion" class="form-control" placeholder="Ej. Calle 12 # 5-43, Vereda Bajo Solarte">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="clienteReferencia">Barrio / Punto de Referencia</label>
+                  <input type="text" id="clienteReferencia" class="form-control" placeholder="Ej. Frente a la escuela, portón azul">
+                </div>
+
+                <!-- ESPACIO DE VISTA PREVIA DEL MAPA DE UBICACIÓN -->
+                <div style="margin-top: 0.75rem;">
+                  <label class="form-label" style="font-size: 0.8rem; color: var(--text-medium);">Visualización de Ubicación Base (Vereda Bajo Solarte):</label>
+                  <div style="height: 140px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--primary-300);">
+                    <iframe 
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15949.123456789!2d-76.29123!3d1.86543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmVyZWRhIEJham8gU29sYXJ0ZQ!5e0!3m2!1ses!2sco!4v1680000000000!5m2!1ses!2sco" 
+                      width="100%" 
+                      height="100%" 
+                      style="border:0;" 
+                      allowfullscreen="" 
+                      loading="lazy">
+                    </iframe>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem; margin-bottom: 0;">
+                <label class="form-label" for="clienteNotas">Observaciones Adicionales</label>
+                <textarea id="clienteNotas" class="form-control" rows="2" placeholder="Ej. Horario de preferencia, tipo de superficie..."></textarea>
               </div>
             </div>
 
-            <!-- BOTÓN ACCIÓN PRINCIPAL DE COMPRA -->
-            <button class="btn btn-whatsapp btn-full" style="padding: 1rem; font-size: 1.1rem;" onclick="submitOrderViaWhatsApp()">
-              <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i> Finalizar compra por WhatsApp
+            <!-- BOTÓN PRINCIPAL: ENVÍO POR CORREO ELECTRONICO -->
+            <button class="btn btn-primary btn-full" style="padding: 1.1rem; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem;" onclick="submitOrderViaEmail()">
+              <i class="fas fa-paper-plane" style="font-size: 1.2rem;"></i> Confirmar Reserva y Enviar por Correo
             </button>
 
-            <!-- AVISO DE SIN PAGOS EN LÍNEA -->
-            <div style="margin-top: 1.25rem; padding: 0.85rem; background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-medium); text-align: center;">
-              <i class="fas fa-lock" style="color: var(--primary-600); margin-right: 0.25rem;"></i>
-              <strong>Sin pagos en línea.</strong> No solicitamos tarjeta de crédito ni claves. Tu pedido se enviará formateado a nuestro administrador por WhatsApp.
+            <!-- AVISO DE NOTIFICACIÓN POR CORREO -->
+            <div style="margin-top: 1.25rem; padding: 0.85rem; background: #ffffff; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-medium); text-align: center; line-height: 1.5;">
+              <i class="fas fa-envelope-circle-check" style="color: var(--primary-600); margin-right: 0.3rem;"></i>
+              <strong>Notificación por Correo:</strong> Tu reserva se enviará directamente a <strong>Lipiaconamor@gmail.com</strong>. Te contactaremos rápidamente para coordinar la atención.
             </div>
 
           </div>
@@ -137,13 +172,13 @@
   <!-- PIE DE PÁGINA -->
   <footer class="footer">
     <div class="container text-center" style="text-align: center;">
-      <p>&copy; 2026 AquaClean. Confirmación directa vía WhatsApp.</p>
+      <p>&copy; 2026 Limpieza con Amor. Propietaria: Maria Isabel Ortiz Barrera. Contacto: Lipiaconamor@gmail.com</p>
     </div>
   </footer>
 
   <!-- SCRIPTS -->
   <script src="js/config.js"></script>
-  <script src="js/whatsapp.js"></script>
+  <script src="js/email.js"></script>
   <script src="js/carrito.js"></script>
   <script src="js/app.js"></script>
 </body>

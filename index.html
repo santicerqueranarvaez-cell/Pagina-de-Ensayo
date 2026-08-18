@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AquaClean | Tienda de Productos de Limpieza de Alta Eficiencia</title>
-  <meta name="description" content="Venta de productos de limpieza para el hogar y empresas. Detergentes, desinfectantes, desengrasantes y accesorios con envío directo y pedidos por WhatsApp.">
+  <title>Limpieza con Amor | Cuidamos tu hogar como si fuera nuestro</title>
+  <meta name="description" content="Servicios de limpieza para el hogar y oficinas con amor, dedicación y confianza. Propietaria Maria Isabel Ortiz Barrera en Vereda Bajo Solarte.">
   
   <!-- FontAwesome Icons & CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -16,17 +16,17 @@
   <header class="header">
     <div class="container navbar">
       <a href="index.html" class="logo">
-        <div class="logo-icon">
-          <i class="fas fa-soap"></i>
+        <div class="logo-icon" style="color: var(--primary-600); font-size: 1.5rem;">
+          <i class="fas fa-heart-pulse"></i>
         </div>
-        <span>AquaClean</span>
+        <span style="font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--primary-800); font-size: 1.3rem;">Limpieza con Amor</span>
       </a>
 
       <ul class="nav-menu" id="navMenu">
         <li><a href="index.html" class="nav-link active">Inicio</a></li>
-        <li><a href="productos.html" class="nav-link">Catálogo</a></li>
-        <li><a href="#categorias" class="nav-link">Categorías</a></li>
-        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="productos.html" class="nav-link">Servicios y Catálogo</a></li>
+        <li><a href="carrito.html" class="nav-link">Carrito</a></li>
+        <li><a href="contactanos.html" class="nav-link">Contáctanos</a></li>
         <li><a href="admin.html" class="nav-link" style="color: var(--primary-700);"><i class="fas fa-user-shield"></i> Admin</a></li>
       </ul>
 
@@ -44,112 +44,153 @@
     </div>
   </header>
 
-  <!-- 2. SECCIÓN PRINCIPAL HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="section-subtitle"><i class="fas fa-sparkles"></i> Limpieza y Frescura Impecable</span>
-        <h1>Productos de <span>limpieza superior</span> para tu hogar u oficina</h1>
-        <p>Descubre nuestra línea completa de detergentes, desinfectantes y accesorios. Selecciona tus productos y confirma tu compra fácilmente por WhatsApp sin pagos en línea.</p>
-        
-        <div class="hero-actions">
-          <a href="productos.html" class="btn btn-primary">
-            <i class="fas fa-store"></i> Ver Catálogo Completo
-          </a>
-          <a href="https://wa.me/573001234567?text=Hola,%20quiero%20hacer%20una%20consulta%20sobre%20sus%20productos" target="_blank" class="btn btn-whatsapp">
-            <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
-          </a>
-        </div>
+  <!-- 2. SECCIÓN PRINCIPAL: CARRUSEL / SLIDER INTERACTIVO (10 SEGUNDOS) -->
+  <section class="hero-slider-section">
+    <div class="container" style="position: relative;">
+      
+      <!-- Flechas de Navegación Manual ← y → -->
+      <button class="slider-arrow slider-arrow-prev" id="sliderBtnPrev" aria-label="Diapositiva anterior">
+        <i class="fas fa-arrow-left"></i>
+      </button>
 
-        <div class="hero-stats">
-          <div class="stat-item">
-            <h4>100%</h4>
-            <p>Eficacia comprobada</p>
+      <button class="slider-arrow slider-arrow-next" id="sliderBtnNext" aria-label="Siguiente diapositiva">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+
+      <div class="slider-wrapper">
+        <div class="slider-track hero-slider-track" id="heroSliderTrack">
+          
+          <!-- DIAPOSITIVA 1: Limpieza con Amor -->
+          <div class="slide active">
+            <div class="slide-content">
+              <span class="slide-badge"><i class="fas fa-heart"></i> Emprendimiento con Cuidado Único</span>
+              <h1 class="slide-title"><span>Limpieza con Amor</span></h1>
+              <p class="slide-subtitle">“Cuidamos tu hogar como si fuera nuestro.” Dedicación, confianza y resultados impecables en cada rincón.</p>
+              
+              <div class="hero-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="productos.html" class="btn btn-primary">
+                  <i class="fas fa-sparkles"></i> Conocer Servicios
+                </a>
+                <a href="contactanos.html" class="btn btn-outline">
+                  <i class="fas fa-envelope"></i> Contáctanos
+                </a>
+              </div>
+            </div>
+            <div class="slide-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="Limpieza con Amor para el hogar" class="slide-image">
+            </div>
           </div>
-          <div class="stat-item">
-            <h4>+500</h4>
-            <p>Clientes satisfechos</p>
+
+          <!-- DIAPOSITIVA 2: Tu hogar limpio, tu bienestar primero -->
+          <div class="slide">
+            <div class="slide-content">
+              <span class="slide-badge"><i class="fas fa-home"></i> Bienestar y Salud Familiar</span>
+              <h2 class="slide-title">Tu hogar limpio, <span>tu bienestar primero</span></h2>
+              <p class="slide-subtitle">Espacios desinfectados y armónicos que transmiten tranquilidad. Disfruta de tu tiempo mientras nosotros dejamos todo reluciente.</p>
+              
+              <div class="hero-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="carrito.html" class="btn btn-primary">
+                  <i class="fas fa-calendar-check"></i> Reservar Servicio
+                </a>
+              </div>
+            </div>
+            <div class="slide-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80" alt="Hogar limpio y ordenado para tu bienestar" class="slide-image">
+            </div>
           </div>
-          <div class="stat-item">
-            <h4>24/7</h4>
-            <p>Atención directa</p>
+
+          <!-- DIAPOSITIVA 3: Servicios de limpieza -->
+          <div class="slide">
+            <div class="slide-content">
+              <span class="slide-badge"><i class="fas fa-broom"></i> Soluciones Integrales</span>
+              <h2 class="slide-title">Servicios de <span>limpieza profesional</span></h2>
+              <p class="slide-subtitle">Limpieza profunda para cocinas, baños, áreas comunes, oficinas y mantenimiento periódico para que tu espacio brille siempre.</p>
+              
+              <div class="hero-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="productos.html" class="btn btn-primary">
+                  <i class="fas fa-list-check"></i> Ver Catálogo Completo
+                </a>
+              </div>
+            </div>
+            <div class="slide-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Servicios de limpieza del hogar y oficinas" class="slide-image">
+            </div>
           </div>
+
+          <!-- DIAPOSITIVA 4: Limpieza con confianza y dedicación -->
+          <div class="slide">
+            <div class="slide-content">
+              <span class="slide-badge"><i class="fas fa-shield-heart"></i> Garantía de Confianza</span>
+              <h2 class="slide-title">Limpieza con <span>confianza y dedicación</span></h2>
+              <p class="slide-subtitle">Atención cercana encabezada por Maria Isabel Ortiz Barrera. Compromiso ético y cuidado respetuoso con tu hogar.</p>
+              
+              <div class="hero-actions" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="contactanos.html" class="btn btn-primary">
+                  <i class="fas fa-address-book"></i> Ver Datos de Contacto
+                </a>
+              </div>
+            </div>
+            <div class="slide-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=800&q=80" alt="Limpieza con absoluta confianza y dedicación" class="slide-image">
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <div class="hero-image-wrapper">
-        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80" alt="Productos de Limpieza AquaClean" class="hero-image">
-        
-        <div class="hero-badge-floating">
-          <div class="badge-icon">
-            <i class="fas fa-shield-virus"></i>
-          </div>
-          <div>
-            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-dark);">99.9% Desinfección</h4>
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Fórmulas virucidas garantizadas</p>
-          </div>
-        </div>
-      </div>
+      <!-- Puntos o Indicadores de Diapositiva -->
+      <div class="slider-dots" id="sliderDotsContainer"></div>
+
     </div>
   </section>
 
-  <!-- 3. SECCIÓN DE CATEGORÍAS DESTACADAS -->
+  <!-- 3. SECCIÓN DE CATEGORÍAS Y SERVICIOS -->
   <section class="section section-bg-light" id="categorias">
     <div class="container">
-      <div class="section-header">
-        <span class="section-subtitle">Explora por área</span>
-        <h2 class="section-title">Categorías de Limpieza</h2>
+      <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+        <span class="section-subtitle"><i class="fas fa-list"></i> Cobertura de Servicios</span>
+        <h2 class="section-title">Servicios y Productos Destacados</h2>
       </div>
 
       <div class="categories-grid">
-        <a href="productos.html?cat=detergentes" class="category-card">
-          <div class="category-icon"><i class="fas fa-jug-detergent"></i></div>
-          <h3>Detergentes</h3>
+        <a href="productos.html?cat=hogar" class="category-card">
+          <div class="category-icon"><i class="fas fa-house-chimney-crack"></i></div>
+          <h3>Limpieza de Hogar</h3>
         </a>
 
         <a href="productos.html?cat=desinfectantes" class="category-card">
           <div class="category-icon"><i class="fas fa-spray-can-sparkles"></i></div>
-          <h3>Desinfectantes</h3>
-        </a>
-
-        <a href="productos.html?cat=jabones" class="category-card">
-          <div class="category-icon"><i class="fas fa-pump-soap"></i></div>
-          <h3>Jabones</h3>
+          <h3>Desinfección</h3>
         </a>
 
         <a href="productos.html?cat=cocina" class="category-card">
           <div class="category-icon"><i class="fas fa-utensils"></i></div>
-          <h3>Cocina</h3>
+          <h3>Cocina Profunda</h3>
         </a>
 
         <a href="productos.html?cat=bano" class="category-card">
           <div class="category-icon"><i class="fas fa-sink"></i></div>
-          <h3>Baños</h3>
+          <h3>Baños e Higiene</h3>
         </a>
 
         <a href="productos.html?cat=pisos" class="category-card">
           <div class="category-icon"><i class="fas fa-broom"></i></div>
-          <h3>Pisos</h3>
-        </a>
-
-        <a href="productos.html?cat=accesorios" class="category-card">
-          <div class="category-icon"><i class="fas fa-box-tissue"></i></div>
-          <h3>Accesorios</h3>
+          <h3>Cuidado de Pisos</h3>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 4. SECCIÓN DE PRODUCTOS DESTACADOS -->
+  <!-- 4. SECCIÓN DE PRODUCTOS / SERVICIOS DESTACADOS -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-subtitle">Los más solicitados</span>
-        <h2 class="section-title">Productos Destacados</h2>
+      <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+        <span class="section-subtitle"><i class="fas fa-star"></i> Lo más solicitado</span>
+        <h2 class="section-title">Catálogo de Limpieza</h2>
       </div>
 
       <div class="products-grid" id="featuredProductsGrid">
-        <!-- Se renderizan dinámicamente mediante JS -->
+        <!-- Renderizado dinámico con JS -->
       </div>
 
       <div style="text-align: center; margin-top: 3rem;">
@@ -160,40 +201,59 @@
     </div>
   </section>
 
-  <!-- 5. INFORMACIÓN SOBRE LA TIENDA / NOSOTROS -->
-  <section class="section section-bg-light" id="nosotros">
+  <!-- 5. SECCIÓN RESUMEN DE CONTACTO & GOOGLE MAPS -->
+  <section class="section section-bg-light" id="contacto-resumen">
     <div class="container">
-      <div class="hero-grid">
-        <div>
-          <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=800&q=80" alt="Nosotros AquaClean" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
-        </div>
-        <div>
-          <span class="section-subtitle">¿Por qué elegir AquaClean?</span>
-          <h2 class="section-title" style="margin-bottom: 1.25rem;">Comprometidos con la higiene y tranquilidad de tu familia</h2>
-          <p style="color: var(--text-medium); margin-bottom: 1.5rem;">
-            En <strong>AquaClean</strong> seleccionamos cuidadosamente los mejores productos químicos y accesorios de limpieza industrial y hogar. Nuestro objetivo es brindarte resultados profesionales sin complicar tus compras.
-          </p>
-          
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
-            <li style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
-              <i class="fas fa-check-circle" style="color: var(--primary-600); font-size: 1.2rem;"></i>
-              Atención personalizada e inmediata por WhatsApp.
-            </li>
-            <li style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
-              <i class="fas fa-check-circle" style="color: var(--primary-600); font-size: 1.2rem;"></i>
-              Fórmulas concentradas de alto rendimiento.
-            </li>
-            <li style="display: flex; align-items: center; gap: 0.75rem; font-weight: 600;">
-              <i class="fas fa-check-circle" style="color: var(--primary-600); font-size: 1.2rem;"></i>
-              Sin comisiones ni pagos web complejos: pagas al confirmar con el asesor.
-            </li>
-          </ul>
+      <div class="section-header" style="text-align: center; margin-bottom: 2.5rem;">
+        <span class="section-subtitle"><i class="fas fa-envelope-open-text"></i> Conéctate con nosotros</span>
+        <h2 class="section-title">Información de Contacto y Ubicación</h2>
+      </div>
 
-          <a href="https://wa.me/573001234567" target="_blank" class="btn btn-whatsapp">
-            <i class="fab fa-whatsapp"></i> Hablar con un Asesor
-          </a>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-user-circle"></i></div>
+          <div class="contact-info-text">
+            <h4>Maria Isabel Ortiz Barrera</h4>
+            <p>Emprendimiento: <strong>Limpieza con Amor</strong></p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-info-text">
+            <h4>Dirección Base</h4>
+            <p>Vereda Bajo Solarte</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-info-text">
+            <h4>Teléfonos</h4>
+            <p><a href="tel:3132395564">313 239 5564</a> / <a href="tel:3143828076">314 382 8076</a></p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-info-text">
+            <h4>Correo Electrónico</h4>
+            <p><a href="mailto:Lipiaconamor@gmail.com">Lipiaconamor@gmail.com</a></p>
+          </div>
         </div>
       </div>
+
+      <!-- GOOGLE MAPS EMBEDDED CONTAINER -->
+      <div class="map-container" style="margin-top: 2rem;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15949.123456789!2d-76.29123!3d1.86543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmVyZWRhIEJham8gU29sYXJ0ZQ!5e0!3m2!1ses!2sco!4v1680000000000!5m2!1ses!2sco" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Google Maps - Limpieza con Amor (Vereda Bajo Solarte)">
+        </iframe>
+      </div>
+
     </div>
   </section>
 
@@ -203,11 +263,11 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="logo" style="color: white; margin-bottom: 1rem;">
-            <div class="logo-icon"><i class="fas fa-soap"></i></div>
-            <span>AquaClean</span>
+            <div class="logo-icon"><i class="fas fa-heart-pulse"></i></div>
+            <span>Limpieza con Amor</span>
           </div>
           <p style="font-size: 0.9rem; line-height: 1.6;">
-            Tu tienda de confianza para productos de limpieza de alta gama. Soluciones efectivas para hogares, oficinas y negocios.
+            Cuidamos tu hogar como si fuera nuestro. Tu emprendimiento de confianza para limpieza, higiene y bienestar.
           </p>
         </div>
 
@@ -215,32 +275,24 @@
           <h4 class="footer-title">Navegación</h4>
           <ul class="footer-links">
             <li><a href="index.html">Inicio</a></li>
-            <li><a href="productos.html">Catálogo de Productos</a></li>
+            <li><a href="productos.html">Servicios y Catálogo</a></li>
             <li><a href="carrito.html">Mi Carrito</a></li>
+            <li><a href="contactanos.html">Contáctanos</a></li>
             <li><a href="admin.html">Acceso Administrador</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-title">Categorías</h4>
-          <ul class="footer-links">
-            <li><a href="productos.html?cat=detergentes">Detergentes</a></li>
-            <li><a href="productos.html?cat=desinfectantes">Desinfectantes</a></li>
-            <li><a href="productos.html?cat=cocina">Cocina</a></li>
-            <li><a href="productos.html?cat=bano">Baños</a></li>
-          </ul>
-        </div>
-
-        <div>
           <h4 class="footer-title">Contacto</h4>
-          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="fab fa-whatsapp" style="color: var(--whatsapp-green);"></i> +57 300 123 4567</p>
-          <p style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="fas fa-envelope"></i> ventas@aquaclean.com</p>
-          <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> Envíos a todo el país</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-user"></i> Maria Isabel Ortiz Barrera</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-phone-alt"></i> 3132395564 / 3143828076</p>
+          <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-envelope"></i> Lipiaconamor@gmail.com</p>
+          <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt"></i> Vereda Bajo Solarte</p>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 AquaClean. Todos los derechos reservados. Página web desarrollada con HTML, CSS, JS y PostgreSQL.</p>
+        <p>&copy; 2026 Limpieza con Amor. Propietaria: Maria Isabel Ortiz Barrera. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
@@ -265,23 +317,15 @@
 
       <div style="display: flex; flex-direction: column; gap: 0.75rem;">
         <a href="carrito.html" class="btn btn-primary btn-full">
-          <i class="fas fa-list-check"></i> Revisar Pedido y Datos
+          <i class="fas fa-list-check"></i> Revisar Reserva y Enviar Pedido
         </a>
-        <button class="btn btn-whatsapp btn-full" onclick="cartManager.getItems().length > 0 ? checkoutViaWhatsApp(cartManager.getItems()) : alert('Carrito vacío')">
-          <i class="fab fa-whatsapp"></i> Comprar directo por WhatsApp
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- 8. BOTÓN FLOTANTE DE WHATSAPP -->
-  <a href="https://wa.me/573001234567?text=Hola,%20quisiera%20recibir%20informaci%C3%B3n%20sobre%20los%20productos%20de%20limpieza" target="_blank" class="float-whatsapp" aria-label="Contactar por WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
   <!-- JS MODULES -->
   <script src="js/config.js"></script>
-  <script src="js/whatsapp.js"></script>
+  <script src="js/email.js"></script>
   <script src="js/carrito.js"></script>
   <script src="js/productos.js"></script>
   <script src="js/app.js"></script>

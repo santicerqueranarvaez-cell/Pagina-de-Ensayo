@@ -87,7 +87,7 @@ function renderProductosGrid(lista) {
       <div class="product-card">
         <span class="product-badge-category">${formatCategoryName(p.categoria_slug)}</span>
         <div class="product-image-container">
-          <img src="${p.imagen_url}" alt="${p.nombre}" class="product-image" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=AquaClean'">
+          <img src="${p.imagen_url}" alt="${p.nombre}" class="product-image" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=Limpieza+con+Amor'">
         </div>
         <div class="product-info">
           <h3 class="product-title">${p.nombre}</h3>
