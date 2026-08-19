@@ -8,6 +8,8 @@
   
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- html2pdf.js CDN para generación de Facturas en PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -157,10 +159,15 @@
               <i class="fas fa-paper-plane" style="font-size: 1.2rem;"></i> Confirmar Reserva y Enviar por Correo
             </button>
 
+            <!-- BOTÓN DE DESCARGA DE FACTURA EN PDF -->
+            <button class="btn btn-outline btn-full" style="margin-top: 0.75rem; padding: 0.95rem; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-color: var(--primary-700); color: var(--primary-800); background: #f0fdf4;" onclick="downloadCartInvoicePDF()">
+              <i class="fas fa-file-pdf" style="font-size: 1.2rem; color: #dc2626;"></i> Descargar Factura en PDF
+            </button>
+
             <!-- AVISO DE NOTIFICACIÓN POR CORREO -->
             <div style="margin-top: 1.25rem; padding: 0.85rem; background: #ffffff; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-medium); text-align: center; line-height: 1.5;">
               <i class="fas fa-envelope-circle-check" style="color: var(--primary-600); margin-right: 0.3rem;"></i>
-              <strong>Notificación por Correo:</strong> Tu reserva se enviará directamente a <strong>Lipiaconamor@gmail.com</strong>. Te contactaremos rápidamente para coordinar la atención.
+              <strong>Notificación por Correo:</strong> La factura se enviará a tu correo electrónico personal con copia oficial a <strong>Lipiaconamor@gmail.com</strong>.
             </div>
 
           </div>

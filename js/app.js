@@ -329,6 +329,38 @@ function submitOrderViaEmail() {
 }
 
 /**
+ * Captura los datos del formulario de carrito.html y descarga la factura en PDF
+ */
+function downloadCartInvoicePDF() {
+  const items = cartManager.getItems();
+  if (items.length === 0) {
+    alert('Tu carrito está vacío. Agrega productos o servicios antes de generar la factura.');
+    return;
+  }
+
+  const nombre = document.getElementById('clienteNombre') ? document.getElementById('clienteNombre').value.trim() : '';
+  const telefono = document.getElementById('clienteTelefono') ? document.getElementById('clienteTelefono').value.trim() : '';
+  const email = document.getElementById('clienteEmail') ? document.getElementById('clienteEmail').value.trim() : '';
+  const direccion = document.getElementById('clienteDireccion') ? document.getElementById('clienteDireccion').value.trim() : '';
+  const referencia = document.getElementById('clienteReferencia') ? document.getElementById('clienteReferencia').value.trim() : '';
+  const notas = document.getElementById('clienteNotas') ? document.getElementById('clienteNotas').value.trim() : '';
+
+  if (!nombre) {
+    alert('Por favor ingresa tu Nombre y Apellido para incluirlo en la factura.');
+    document.getElementById('clienteNombre')?.focus();
+    return;
+  }
+
+  const customerInfo = { nombre, telefono, email, direccion, referencia, notas };
+
+  if (typeof downloadInvoicePDF === 'function') {
+    downloadInvoicePDF(items, customerInfo);
+  } else {
+    alert('La función de descarga PDF se está cargando. Por favor reintenta en un momento.');
+  }
+}
+
+/**
  * Muestra u oculta la pestaña de Dashboard en el menú principal según el rol de sesión del administrador
  */
 function updateNavbarRoleVisibility() {
