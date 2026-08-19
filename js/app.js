@@ -6,8 +6,9 @@ let currentSlideIndex = 0;
 let slideIntervalTimer = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Inicializar escuchadores del carrito
+  // 1. Inicializar escuchadores del carrito y visibilidad del Dashboard según rol admin
   cartManager.updateCartBadges();
+  updateNavbarRoleVisibility();
 
   // 2. Menú de navegación móvil (Hamburger)
   const hamburger = document.getElementById('hamburgerBtn');
@@ -325,5 +326,19 @@ function submitOrderViaEmail() {
   const customerInfo = { nombre, telefono, email, direccion, referencia, notas };
 
   checkoutViaEmail(items, customerInfo);
+}
+
+/**
+ * Muestra u oculta la pestaña de Dashboard en el menú principal según el rol de sesión del administrador
+ */
+function updateNavbarRoleVisibility() {
+  const navDashboardLink = document.getElementById('navDashboardLink');
+  if (navDashboardLink) {
+    if (typeof isLoggedIn === 'function' && isLoggedIn()) {
+      navDashboardLink.style.display = 'block';
+    } else {
+      navDashboardLink.style.display = 'none';
+    }
+  }
 }
 

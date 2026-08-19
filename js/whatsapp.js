@@ -52,9 +52,13 @@ function checkoutViaWhatsApp(items, customerInfo = {}) {
     return;
   }
 
+  if (typeof salesManager !== 'undefined') {
+    salesManager.recordSale(items, customerInfo);
+  }
+
   const rawMessage = buildWhatsAppMessage(items, customerInfo);
   const encodedMessage = encodeURIComponent(rawMessage);
-  const adminPhoneNumber = CONFIG.ADMIN_WHATSAPP_NUMBER.replace(/[^0-9]/g, '');
+  const adminPhoneNumber = (CONFIG.ADMIN_WHATSAPP_NUMBER || CONFIG.PHONES[0]).replace(/[^0-9]/g, '');
 
   const whatsappUrl = `https://wa.me/${adminPhoneNumber}?text=${encodedMessage}`;
 

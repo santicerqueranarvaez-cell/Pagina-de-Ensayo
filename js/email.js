@@ -61,6 +61,8 @@ function buildOrderEmailBody(items, customerInfo) {
   return body;
 }
 
+let lastOrderContext = null;
+
 /**
  * Procesa la confirmación del pedido y lo envía al correo Lipiaconamor@gmail.com
  */
@@ -75,12 +77,26 @@ function checkoutViaEmail(items, customerInfo) {
     return;
   }
 
+  lastOrderContext = { items: [...items], customerInfo: { ...customerInfo } };
+
   const subject = buildOrderEmailSubject(customerInfo);
   const bodyText = buildOrderEmailBody(items, customerInfo);
   const mailtoUrl = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
   // Mostrar modal interactivo de confirmación con vista previa
   showEmailConfirmationModal(customerInfo, items, mailtoUrl, bodyText);
+}
+
+function onEmailSentSuccess() {
+  if (lastOrderContext && typeof salesManager !== 'undefined') {
+    salesManager.recordSale(lastOrderContext.items, lastOrderContext.customerInfo);
+  }
+
+  setTimeout(() => {
+    cartManager.clearCart();
+    closeEmailModal();
+    alert('¡Gracias por tu reserva en Limpieza con Amor! Tu pedido ha sido preparado y registrado en las estadísticas. Te contactaremos en breve.');
+  }, 1000);
 }
 
 /**
@@ -174,10 +190,4 @@ function copyOrderTextToClipboard(encodedText) {
   });
 }
 
-function onEmailSentSuccess() {
-  setTimeout(() => {
-    cartManager.clearCart();
-    closeEmailModal();
-    alert('¡Gracias por tu reserva en Limpieza con Amor! Tu pedido ha sido preparado y redirigido a ' + CONFIG.CONTACT_EMAIL + '. Te contactaremos en breve.');
-  }, 1000);
 }

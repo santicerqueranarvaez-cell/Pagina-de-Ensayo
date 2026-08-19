@@ -190,3 +190,28 @@ INSERT INTO productos (nombre, descripcion, precio, imagen_url, categoria_slug, 
     35,
     TRUE
 );
+
+-- ============================================================
+-- TABLAS PARA DASHBOARD Y REGISTRO DE VENTAS
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS ventas (
+    id SERIAL PRIMARY KEY,
+    cliente_nombre VARCHAR(150),
+    cliente_telefono VARCHAR(50),
+    total NUMERIC(10, 2) NOT NULL CHECK (total >= 0),
+    fecha_venta TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS detalle_ventas (
+    id SERIAL PRIMARY KEY,
+    venta_id INT NOT NULL REFERENCES ventas(id) ON DELETE CASCADE,
+    producto_id INT NOT NULL REFERENCES productos(id) ON DELETE RESTRICT,
+    cantidad INT NOT NULL CHECK (cantidad > 0),
+    precio_unitario NUMERIC(10, 2) NOT NULL,
+    subtotal NUMERIC(10, 2) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_ventas_fecha ON ventas(fecha_venta);
+CREATE INDEX IF NOT EXISTS idx_detalle_ventas_producto ON detalle_ventas(producto_id);
+
